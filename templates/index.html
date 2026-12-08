@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="UTF-8">
+    <title>Moji recepti</title>
+</head>
+<body>
+    <h1>Dodaj recept</h1>
+
+    <form method="post">
+        <p>Ime recepta:
+            <input type="text" name="ime">
+        </p>
+
+        <p>Kategorija:
+            <select name="kategorija">
+                <option value="zajtrk">Zajtrk</option>
+                <option value="kosilo">Kosilo</option>
+                <option value="večerja">Večerja</option>
+                <option value="sladica">Sladica</option>
+            </select>
+        </p>
+
+        <p>Težavnost:
+            <select name="tezavnost">
+                <option value="lahko">Lahko</option>
+                <option value="srednje">Srednje</option>
+                <option value="težko">Težko</option>
+            </select>
+        </p>
+
+        <p>Čas priprave (min):
+            <input type="number" name="cas">
+        </p>
+
+        <p>Število oseb:
+            <input type="number" name="osebe">
+        </p>
+
+        <p>Sestavine (ločene z vejico):<br>
+            <input type="text" name="sestavine" size="60" placeholder="moka 100 g, mleko 200 ml, jajca 2 kos">
+        </p>
+
+        <p>Postopek (vsak korak v svojo vrstico):<br>
+            <textarea name="postopek" rows="5" cols="60"></textarea>
+        </p>
+
+        <p><button type="submit">Dodaj recept</button></p>
+    </form>
+
+    {% if napaka %}
+        <p>{{ napaka }}</p>
+    {% endif %}
+
+    <h2>Recepti ({{ recepti|length }})</h2>
+    <ul>
+    {% for id in recepti %}
+        <li>
+            <a href="/recept/{{ id }}">{{ recepti[id].ime }}</a>
+            – {{ recepti[id].kategorija }}, {{ recepti[id].cas }} min
+        </li>
+    {% endfor %}
+    </ul>
+</body>
+</html>

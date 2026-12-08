@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ recept.ime }}</title>
+</head>
+<body>
+    <h1>{{ recept.ime }}</h1>
+    <p>Kategorija: {{ recept.kategorija }}</p>
+    <p>Težavnost: {{ recept.tezavnost }}</p>
+    <p>Čas priprave: {{ recept.cas }} min</p>
+    <p>Število oseb: {{ recept.osebe }}</p>
+
+    <h2>Sestavine</h2>
+    <ul>
+    {% for s in recept.sestavine %}
+        <li>{{ s }}</li>
+    {% endfor %}
+    </ul>
+
+    <h2>Postopek</h2>
+    {% if recept.postopek %}
+        <ol>
+        {% for korak in recept.postopek %}
+            <li>{{ korak }}</li>
+        {% endfor %}
+        </ol>
+    {% else %}
+        <p>Postopek ni vpisan.</p>
+    {% endif %}
+
+    <a href="/">Nazaj</a>
+</body>
+</html>
